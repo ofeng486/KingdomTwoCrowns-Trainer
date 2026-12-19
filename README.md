@@ -18,7 +18,7 @@ Crownwatch 是面向 Steam 版《王国：两位君主》的免费 Windows 辅�
 
 ## 玩家从这里开始
 
-当前最新已发布包为 [v4.0.2-R180-ofeng486](https://github.com/ofeng486/KingdomTwoCrowns-Trainer/releases/tag/v4.0.2-R180-ofeng486)
+当前最新已发布包为 [v4.0.3-R181-ofeng486](https://github.com/ofeng486/KingdomTwoCrowns-Trainer/releases#release-v4.0.3-R181-ofeng486)
 
 1. 从 [本分支 Releases](https://github.com/ofeng486/KingdomTwoCrowns-Trainer/releases) 下载 ZIP，完整解压到同一个文件夹；若 Releases 暂无附件，可按 [构建指南](BUILDING.md) 从 `adapt/new-game-version` 分支自行构建。
 2. 启动 Steam 游戏（标准版 2.5.5）和 `KingdomTrainer.exe`。看到软件显示「已连接游戏」，再打开想用的功能。
