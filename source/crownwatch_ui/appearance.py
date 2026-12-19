@@ -278,6 +278,9 @@ class Appearance:
                 if binding is None:
                     self.windows[top] = top.bind("<Map>", self._mapped, add="+")
                 self._visit(top)
+        changed = getattr(self.owner, '_on_appearance_changed', None)
+        if changed is not None:
+            changed(self)
 
     def _visit(self, widget):
         if not widget.winfo_exists() or (

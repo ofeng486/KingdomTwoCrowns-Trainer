@@ -508,6 +508,14 @@ class CrownwatchLayout:
     def setup_ui(self):
         MainWindow(self, self._desktop_cheats, self._desktop_version, self._desktop_teleports)
 
+    def _on_appearance_changed(self, appearance):
+        ui = getattr(self, '_crownwatch_ui', None)
+        if ui is None or getattr(ui, 'appearance', None) is not appearance:
+            return
+        cache = getattr(ui, 'scroll_cache', None)
+        if cache is not None:
+            cache.invalidate_theme()
+
     def switch_tab(self, tab_id):
         return self._crownwatch_ui.switch_tab(tab_id)
 

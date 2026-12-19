@@ -63,13 +63,16 @@ def test_unsigned_fork_feed_can_raise_update_version_and_points_at_fork_asset():
     assert cloud.safe_download_url(data['download_url'])
 
 
-def test_published_feed_points_at_the_released_r180_asset(main):
+def test_published_feed_stays_r180_while_local_source_builds_r181(main):
     feed = json.loads((ROOT.parent / 'version.json').read_text(encoding='utf-8'))
     assert 'signature' not in feed
-    assert main.APP_VERSION == '4.0.2'
-    assert main.BUILD_ID.endswith('-r180')
-    assert main.APP_DISPLAY_VERSION == '4.0.2 R180'
-    assert remote_version(feed) == main.APP_DISPLAY_VERSION
+    # R180 is still the last published package. R181 is a local candidate;
+    # do not point the public updater at an asset that has not been uploaded.
+    assert main.APP_VERSION == '4.0.3'
+    assert main.BUILD_ID.endswith('-r181')
+    assert main.APP_DISPLAY_VERSION == '4.0.3 R181'
+    assert remote_version(feed) == '4.0.2 R180'
+    assert version_key(main.APP_DISPLAY_VERSION) > version_key(remote_version(feed))
     assert feed['revision'] == 180 and feed['game_version'] == '2.5.5'
     tag = 'v4.0.2-R180-ofeng486'
     asset = 'Crownwatch_v4.0.2_R180_Game2.5.5_20261219.zip'

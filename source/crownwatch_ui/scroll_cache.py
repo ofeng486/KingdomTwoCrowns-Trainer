@@ -10,7 +10,11 @@ from .scroll_texture_win import WindowCapturer, capture_widget_band
 
 
 def _bgra_pixel(root, widget):
-    red, green, blue = (value >> 8 for value in root.winfo_rgb(widget.cget('bg')))
+    # Appearance keeps the original colour as the logical cget value so it
+    # can restore dark mode later.  A newly captured page needs the colour
+    # actually painted now, including in the gaps between sections.
+    background = widget.tk.call(str(widget), 'cget', '-background')
+    red, green, blue = (value >> 8 for value in root.winfo_rgb(background))
     return blue, green, red, 255
 
 

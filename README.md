@@ -5,7 +5,7 @@
 > - 修改版维护者：ofeng486 · GitHub 项目：https://github.com/ofeng486/KingdomTwoCrowns-Trainer
 > - 基于原作者如言陌雨（Moolmool114）的 Crownwatch 4.0.0 R165；原作者仓库：https://github.com/Moolmool114/KingdomTwoCrowns-Trainer
 > - 下载本分支本地包：[本分支 Releases](https://github.com/ofeng486/KingdomTwoCrowns-Trainer/releases)
-> - 当前本分支源码版本：Crownwatch **4.0.2 R180**
+> - 当前本分支源码版本：Crownwatch **4.0.3 R181**（本地候选，尚未发布；公开更新源仍指向已发布的R180）
 > - 原作者署名、版权声明和许可证保持不变；原作者发布链接与作者签名版本仍以原作者为准。
 >
 > 下方保留原作者 R165 README 的说明文字（功能与许可）；玩家下载和构建入口已改为本分支，支持范围以本分支实际适配为准。

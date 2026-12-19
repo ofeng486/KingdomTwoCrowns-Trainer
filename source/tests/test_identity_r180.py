@@ -1,4 +1,4 @@
-"""R180: bump the numeric app version and attribute this fork without 'official'."""
+"""R181: bump the numeric app version and attribute this fork without 'official'."""
 from importlib.machinery import SourceFileLoader
 from pathlib import Path
 import json
@@ -12,15 +12,15 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def test_numeric_version_and_build_are_both_advanced():
     main = SourceFileLoader('identity_r180_main', str(ROOT / 'KingdomTrainer.pyw')).load_module()
-    assert main.APP_VERSION == '4.0.2'
-    assert main.BUILD_ID == 'game252-compatibility-20261210-r180'
-    assert main.APP_DISPLAY_VERSION == '4.0.2 R180'
+    assert main.APP_VERSION == '4.0.3'
+    assert main.BUILD_ID == 'game252-compatibility-20261210-r181'
+    assert main.APP_DISPLAY_VERSION == '4.0.3 R181'
     resources = (ROOT / 'assets/crownwatch_version.txt').read_text(encoding='utf-8')
-    assert 'filevers=(4, 0, 2, 180)' in resources and 'prodvers=(4, 0, 2, 180)' in resources
-    assert "'FileVersion', '4.0.2 R180'" in resources
-    assert "'ProductVersion', '4.0.2 R180'" in resources
+    assert 'filevers=(4, 0, 3, 181)' in resources and 'prodvers=(4, 0, 3, 181)' in resources
+    assert "'FileVersion', '4.0.3 R181'" in resources
+    assert "'ProductVersion', '4.0.3 R181'" in resources
     marker = json.loads((ROOT / 'crownwatch-local-build.json').read_text(encoding='utf-8'))
-    assert marker['local_version'] == '4.0.2 R180'
+    assert marker['local_version'] == '4.0.3 R181'
     assert marker['base_version'] == 'Crownwatch 4.0.0 R165'
 
 

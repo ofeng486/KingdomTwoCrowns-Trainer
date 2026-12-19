@@ -15,8 +15,8 @@ import ctypes
 from ctypes import wintypes
 import struct
 # One release identity drives the early session log and the complete UI.
-APP_VERSION = "4.0.2"
-BUILD_ID = 'game252-compatibility-20261210-r180'
+APP_VERSION = "4.0.3"
+BUILD_ID = 'game252-compatibility-20261210-r181'
 from release_version import version_key,display_version,remote_version
 APP_DISPLAY_VERSION = display_version(APP_VERSION,BUILD_ID)
 

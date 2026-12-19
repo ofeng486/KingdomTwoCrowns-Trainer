@@ -137,6 +137,22 @@ class DynamicScrollCache:
         self.pending.clear()
         self.ui.scroll_motion.set_texture(None)
 
+    def invalidate_theme(self):
+        """Drop pixels archived under the previous desktop palette."""
+        if self.closed:
+            return
+        # Unlike a geometry change, a theme change repaints every section.
+        # Archiving the old texture would seed the new palette with old
+        # colours and patch it back one captured section at a time.
+        self.history.clear()
+        self.texture = None
+        self.specs = None
+        self.background = None
+        self.invalidate()
+        motion = getattr(self.ui, 'scroll_motion', None)
+        if motion is not None:
+            motion.abort()
+
     def touch(self):
         """Ask for the next stationary frames to be recaptured, without a gap."""
         self.refresh_soon = True

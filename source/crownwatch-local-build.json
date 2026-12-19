@@ -7,7 +7,7 @@
   "maintainer": "ofeng486",
   "fork_url": "https://github.com/ofeng486/KingdomTwoCrowns-Trainer",
   "base_version": "Crownwatch 4.0.0 R165",
-  "local_version": "4.0.2 R180",
+  "local_version": "4.0.3 R181",
   "branch": "adapt/new-game-version",
   "target_game": "Steam 2.5.5 (27502081)",
   "note": "Locally rebuilt from source for personal use by a fork maintainer. Original author: 如言陌雨 (Moolmool114). Non-original-author release; not for resale."
