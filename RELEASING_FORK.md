@@ -6,12 +6,12 @@
 - 同一文件的 ghfast、jsDelivr、gcore.jsDelivr、testingcf.jsDelivr 镜像（见 `source/KingdomTrainer.pyw` 的 `CLOUD_UPDATE_URLS` 和 `source/update_config.json`）
 - `source/cloud_updates.py` 的允许列表只放行这些更新源，以及 `github.com/ofeng486/KingdomTwoCrowns-Trainer/releases` 下的标签/下载页和 ZIP 资源。
 
-当前本地候选源码版本 **`4.0.3 R181`**（Steam 2.5.5 / 27502081；在 R180 基础上合入已合并的 PR #2、PR #3，并加入桌面主题切换后的滚动缓存/残影修复）**为待发布的本地候选源码；尚未上传 Release 或修改公开更新源**。当前公开 `version.json` 仍指向最后已发布的 [GitHub Releases `v4.0.2-R180-ofeng486`](https://github.com/ofeng486/KingdomTwoCrowns-Trainer/releases/tag/v4.0.2-R180-ofeng486)（版本4.0.2 R180、ZIP附件、大小与SHA-256）；在真正上传R181 Release与附件前不要改成R181。旧版 [R166](https://github.com/ofeng486/KingdomTwoCrowns-Trainer/releases/tag/v4.0.1-R166-ofeng486) 保留给2.5.4。原作者未来的发布不再作为本分支的更新来源。
+当前源码版本 **`4.0.3 R181`**（Steam 2.5.5 / 27502081；在 R180 基础上合入已合并的 PR #2、PR #3，并加入桌面主题切换后的滚动缓存/残影修复）已发布于 [GitHub Releases `v4.0.3-R181-ofeng486`](https://github.com/ofeng486/KingdomTwoCrowns-Trainer/releases/tag/v4.0.3-R181-ofeng486)。当前公开 `version.json` 已指向该 Release 的 ZIP 附件（67,591,987字节、SHA-256 `6c56ef55…d48432`）。上一版 [GitHub Releases `v4.0.2-R180-ofeng486`](https://github.com/ofeng486/KingdomTwoCrowns-Trainer/releases/tag/v4.0.2-R180-ofeng486) 及 [R166](https://github.com/ofeng486/KingdomTwoCrowns-Trainer/releases/tag/v4.0.1-R166-ofeng486) 保留作回滚。原作者未来的发布不再作为本分支的更新来源。
 
 ## 发布一个新版本
 
-1. **提高程序内的版本号**：修改 `source/KingdomTrainer.pyw` 顶部的 `APP_VERSION`（例如从当前的 `4.0.1` 提高到下一次发布的 `4.0.2`）。`APP_DISPLAY_VERSION` 会与 `BUILD_ID` 一起生成，必须高于旧版，否则更新的程序会一直提示同一个版本。按需同步 `source/assets/crownwatch_version.txt` 的文件版本资源。
-2. **先发布，再更新根目录 `version.json`**：至少填 `version`、`revision`、`release_url`、`download_url`、`changelog`；有直接 ZIP 资源时填 `size`、`sha256`。`version` 必须高于旧版；当前已发布版本为 `4.0.2 R180`，tag 为 `v4.0.2-R180-ofeng486`；本地候选为 `4.0.3 R181`，未上传前不能写入公开更新源。上一版 `4.0.1 R166` 的 tag 为 `v4.0.1-R166-ofeng486`。在 GitHub Release 与附件可下载后再推送版本声明，避免旧版提示指向不存在的包。
+1. **提高程序内的版本号**：修改 `source/KingdomTrainer.pyw` 顶部的 `APP_VERSION`（例如从当前的 `4.0.2` 提高到下一次发布的 `4.0.3`）。`APP_DISPLAY_VERSION` 会与 `BUILD_ID` 一起生成，必须高于旧版，否则更新的程序会一直提示同一个版本。按需同步 `source/assets/crownwatch_version.txt` 的文件版本资源。
+2. **先发布，再更新根目录 `version.json`**：至少填 `version`、`revision`、`release_url`、`download_url`、`changelog`；有直接 ZIP 资源时填 `size`、`sha256`。 `version` 必须高于旧版；当前已发布版本为 `4.0.3 R181`，tag 为 `v4.0.3-R181-ofeng486`。上一版 `4.0.2 R180` 的 tag 为 `v4.0.2-R180-ofeng486`，`4.0.1 R166` 的 tag 为 `v4.0.1-R166-ofeng486`。本地候选在正式发布前仍应保持上一公开 `version.json`；在 GitHub Release 与附件可下载后再推送版本声明，避免旧版提示指向不存在的包。
 3. **在 GitHub Releases 上传新包**：在本 fork 创建 tag/Release 并上传 ZIP；`download_url` 填本 fork 的 **直接资产地址**（`.../releases/download/<tag>/<文件名>`）或 Releases 页面（`.../releases`）。弹窗的「前往下载新版」会先校验地址，必须属于本 fork 的 Releases。
 4. **不要复用作者签名**：本分支的 `version.json` 不带 `signature`（无签名更新源）。更新检查接受无签名元数据；带 `alert_enabled` 的安全公告仍只接受原作者签名的数据。不要把旧签名留在改写过的文件里——会验签失败，整个更新信息被拒绝。
 5. **推送 `adapt/new-game-version`**：raw 更新源会立即读到新的 `version.json`。如果以后改了分支名，要同步修改 `source/cloud_updates.py` 的 `FORK_UPDATE_REF` 和允许列表、`source/KingdomTrainer.pyw` 的 `CLOUD_UPDATE_URLS`、`source/update_config.json` 及相关测试。
