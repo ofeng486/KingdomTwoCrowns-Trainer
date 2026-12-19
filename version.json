@@ -1,12 +1,12 @@
 {
-  "version": "4.0.2 R180",
-  "revision": 180,
+  "version": "4.0.3 R181",
+  "revision": 181,
   "game_version": "2.5.5",
-  "tag_name": "v4.0.2-R180-ofeng486",
-  "release_url": "https://github.com/ofeng486/KingdomTwoCrowns-Trainer/releases/tag/v4.0.2-R180-ofeng486",
-  "download_url": "https://github.com/ofeng486/KingdomTwoCrowns-Trainer/releases/download/v4.0.2-R180-ofeng486/Crownwatch_v4.0.2_R180_Game2.5.5_20261219.zip",
-  "size": 67601397,
-  "sha256": "1c6427da5b43eb509601a8b43f50ed3f7d392e66e317b4ef3bad9b23cee8a60e",
-  "changelog": "Steam 2.5.5（27502081）标准版适配：新增 ktc-game255/原生布局7，更新HUD、经典写入、原生控制、战报、钱袋与工坊映射；固定1×全岛地图、统一缩放与帮助，改进HUD抓帧、滚动和窗口缩放，持久化13项偏好；数字版本4.0.2 R180，非原作者发布。按标准版（无DLC）范围验证。",
+  "tag_name": "v4.0.3-R181-ofeng486",
+  "release_url": "https://github.com/ofeng486/KingdomTwoCrowns-Trainer/releases/tag/v4.0.3-R181-ofeng486",
+  "download_url": "https://github.com/ofeng486/KingdomTwoCrowns-Trainer/releases/download/v4.0.3-R181-ofeng486/Crownwatch_v4.0.3_R181_Game2.5.5_20261219.zip",
+  "size": 67591987,
+  "sha256": "6c56ef55b81744566382494f842b0a4773c29aa4acbc93d4856b01943da48432",
+  "changelog": "合入已合并的PR #2/#3：恢复Steam 2.5.4 P1实体钱袋三档校准，修复HUD诊断标记再次刷新失败，并修复桌面深/浅主题切换后的滚动列表残影。数字版本4.0.3 R181，非原作者发布。按标准版（无DLC）验证。",
   "alert_enabled": false
 }

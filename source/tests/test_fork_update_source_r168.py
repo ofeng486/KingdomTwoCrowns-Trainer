@@ -63,25 +63,22 @@ def test_unsigned_fork_feed_can_raise_update_version_and_points_at_fork_asset():
     assert cloud.safe_download_url(data['download_url'])
 
 
-def test_published_feed_stays_r180_while_local_source_builds_r181(main):
+def test_published_feed_points_at_the_released_r181_asset(main):
     feed = json.loads((ROOT.parent / 'version.json').read_text(encoding='utf-8'))
     assert 'signature' not in feed
-    # R180 is still the last published package. R181 is a local candidate;
-    # do not point the public updater at an asset that has not been uploaded.
     assert main.APP_VERSION == '4.0.3'
     assert main.BUILD_ID.endswith('-r181')
     assert main.APP_DISPLAY_VERSION == '4.0.3 R181'
-    assert remote_version(feed) == '4.0.2 R180'
-    assert version_key(main.APP_DISPLAY_VERSION) > version_key(remote_version(feed))
-    assert feed['revision'] == 180 and feed['game_version'] == '2.5.5'
-    tag = 'v4.0.2-R180-ofeng486'
-    asset = 'Crownwatch_v4.0.2_R180_Game2.5.5_20261219.zip'
+    assert remote_version(feed) == main.APP_DISPLAY_VERSION
+    assert feed['revision'] == 181 and feed['game_version'] == '2.5.5'
+    tag = 'v4.0.3-R181-ofeng486'
+    asset = 'Crownwatch_v4.0.3_R181_Game2.5.5_20261219.zip'
     base = 'https://github.com/ofeng486/KingdomTwoCrowns-Trainer/releases'
     assert feed['tag_name'] == tag
     assert feed['release_url'] == f'{base}/tag/{tag}'
     assert feed['download_url'] == f'{base}/download/{tag}/{asset}'
-    assert feed['size'] == 67601397
-    assert feed['sha256'] == '1c6427da5b43eb509601a8b43f50ed3f7d392e66e317b4ef3bad9b23cee8a60e'
+    assert feed['size'] == 67591987
+    assert feed['sha256'] == '6c56ef55b81744566382494f842b0a4773c29aa4acbc93d4856b01943da48432'
     assert feed['alert_enabled'] is False
     assert cloud.safe_download_url(feed['download_url'])
     assert cloud.safe_download_url(feed['release_url'])
